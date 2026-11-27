@@ -1,0 +1,29 @@
+{
+  "name": "loyaltyai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Multi-tenant digital loyalty, CRM, and customer retention platform.",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web,worker -c cyan,green,yellow \"npm run dev -w @loyaltyai/api\" \"npm run dev -w @loyaltyai/web\" \"npm run worker -w @loyaltyai/api\"",
+    "dev:api": "npm run dev -w @loyaltyai/api",
+    "dev:web": "npm run dev -w @loyaltyai/web",
+    "worker": "npm run worker -w @loyaltyai/api",
+    "migrate": "npm run migrate -w @loyaltyai/api",
+    "admin:create": "npm run admin:create -w @loyaltyai/api",
+    "test": "npm run test -w @loyaltyai/api",
+    "typecheck": "npm run typecheck -w @loyaltyai/api && npm run typecheck -w @loyaltyai/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "@supabase/server": "^1.9.2"
+  }
+}

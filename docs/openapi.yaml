@@ -1,0 +1,106 @@
+openapi: 3.1.0
+info:
+  title: LoyaltyAI API
+  version: 0.1.0
+  description: |
+    Versioned REST API for the LoyaltyAI multi-tenant loyalty platform.
+    Browser clients should call the Next.js BFF, which stores access tokens in httpOnly cookies.
+    Balances are never accepted from the client. Purchases send an amount and an idempotency key.
+servers:
+  - url: http://localhost:4000/api/v1
+paths:
+  /health:
+    get:
+      summary: Database, Redis, and integration configuration status
+      responses:
+        '200':
+          description: Status without secrets
+  /auth/register:
+    post:
+      summary: Create a business and owner
+  /auth/login:
+    post:
+      summary: Sign in a staff user
+  /auth/refresh:
+    post:
+      summary: Rotate a refresh token
+  /auth/logout:
+    post:
+      summary: Revoke a refresh token
+  /auth/me:
+    get:
+      summary: Current staff, customer, or platform admin
+  /public/businesses/{slug}:
+    get:
+      summary: Public business profile for a join QR code
+  /public/businesses/{slug}/register:
+    post:
+      summary: Register a customer and create a loyalty card
+  /public/cards/{token}:
+    get:
+      summary: Digital loyalty card addressed by an opaque token
+  /loyalty/program:
+    get:
+      summary: Active loyalty program
+    post:
+      summary: Create or update the one active program
+  /loyalty/transactions:
+    post:
+      summary: Record a purchase and append the loyalty ledger
+    get:
+      summary: Recent transactions
+  /loyalty/transactions/{id}/reverse:
+    post:
+      summary: Reverse a purchase with an auditable ledger entry
+  /loyalty/redeem:
+    post:
+      summary: Redeem a reward if the ledger balance is sufficient
+  /customers:
+    get:
+      summary: Search customers in the current business
+  /customers/export.csv:
+    get:
+      summary: Owner CSV export of permitted customer fields
+  /analytics/overview:
+    get:
+      summary: Dashboard metrics computed from transactions
+  /ai/segments:
+    get:
+      summary: Stored RFM segments
+  /ai/recompute:
+    post:
+      summary: Recompute segments and heuristic churn estimates
+  /ai/generate-message:
+    post:
+      summary: Draft a message from verified customer facts
+  /campaigns:
+    get:
+      summary: List campaigns
+    post:
+      summary: Create a draft campaign
+  /campaigns/{id}/launch:
+    post:
+      summary: Queue messages for opted-in recipients
+  /automations:
+    get:
+      summary: List automation rules
+    post:
+      summary: Create an automation rule
+  /integrations/whatsapp:
+    put:
+      summary: Store an encrypted WhatsApp token
+  /billing/checkout:
+    post:
+      summary: Start checkout when a tested payment provider is configured
+  /webhooks/whatsapp:
+    get:
+      summary: Meta webhook verification
+    post:
+      summary: Signed webhook receiver
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

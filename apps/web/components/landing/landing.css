@@ -1,0 +1,57 @@
+.landing {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --soft: #e8f8f0;
+  --ink: #245445;
+  --muted: #6d9784;
+  --line: #d5f0e3;
+  --accent: #a8e0c6;
+  --accent-ink: #17382c;
+  --deep: #6fbf9a;
+  --success: #3d9a6a;
+  --warning: #b08968;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-landing), 'Segoe UI', Tahoma, sans-serif;
+}
+
+.landing-nav {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.landing-nav.is-scrolled {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  box-shadow: 0 10px 28px rgba(36, 84, 69, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-nav {
+    backdrop-filter: none;
+    background: var(--bg);
+  }
+}
+
+.stamp-ripple {
+  position: absolute;
+  inset: 8%;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: stamp-ripple 600ms ease-out forwards;
+}
+
+@keyframes stamp-ripple {
+  from { transform: scale(0.86); opacity: 0.65; }
+  to { transform: scale(1.28); opacity: 0; }
+}
+
+.landing-noise {
+  display: none;
+}
+
+@keyframes noise-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-18px, -12px, 0); }
+}

@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html[dir='rtl'] body {
+  font-family: var(--font-arabic), 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(141, 75, 50, 0.12), transparent 28rem),
+    #f3eee6;
+  color: #241912;
+}
+
+::selection {
+  background: #e8c7b8;
+}

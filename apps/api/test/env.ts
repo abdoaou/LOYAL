@@ -1,0 +1,15 @@
+process.env.NODE_ENV = 'test';
+process.env.DATABASE_ADMIN_URL ??= 'postgresql://postgres:postgres@localhost:5432/postgres';
+process.env.DATABASE_URL ??= 'postgresql://loyalty_app:loyalty_app_dev@localhost:5432/loyaltyai_test';
+const url = new URL(process.env.DATABASE_URL);
+url.pathname = '/loyaltyai_test';
+process.env.DATABASE_URL = url.toString();
+process.env.APP_DB_PASSWORD ??= 'loyalty_app_dev';
+process.env.JWT_SECRET ??= 'test-jwt-secret-must-be-at-least-32-characters';
+process.env.JWT_REFRESH_SECRET ??= 'test-refresh-secret-must-be-at-least-32-characters';
+process.env.WHATSAPP_APP_SECRET ??= 'test-secret';
+process.env.UNLOCK_ALL_FEATURES = 'false';
+process.env.AUTO_APPROVE_BUSINESSES = 'true';
+process.env.EMAIL_PROVIDER = 'console';
+process.env.WEB_ORIGIN ??= 'http://localhost:3000';
+process.env.PUBLIC_APP_URL ??= 'http://localhost:3000';
